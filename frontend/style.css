@@ -1,0 +1,2362 @@
+
+/* =========================================================
+   FOCUSFLOW — LIGHT, ELEGANT STUDENT DASHBOARD
+   Palette: Ivory • Muted Teal • Sage • Warm Neutral
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #f5f6f2;
+    --surface: #ffffff;
+    --surface-soft: #f0f3ef;
+
+    --primary: #315e59;
+    --primary-dark: #244943;
+    --primary-light: #e5efeb;
+
+    --accent: #819b8b;
+    --accent-soft: #edf2ed;
+
+    --text: #263a35;
+    --text-secondary: #71817a;
+    --text-light: #9aa69f;
+
+    --border: #e4e9e3;
+
+    --success: #527d65;
+    --success-soft: #e8f2e9;
+
+    --danger: #a45b58;
+    --danger-soft: #f8eae8;
+
+    --warning: #a17c45;
+    --warning-soft: #f7f0e3;
+
+    --shadow-sm: 0 3px 12px rgba(40, 65, 55, 0.04);
+    --shadow-md: 0 10px 30px rgba(40, 65, 55, 0.07);
+    --shadow-lg: 0 20px 55px rgba(40, 65, 55, 0.11);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-xl: 28px;
+
+    --transition: 0.25s ease;
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    line-height: 1.35;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================
+   GLOBAL BUTTONS
+========================================================= */
+
+button {
+    min-height: 42px;
+    padding: 11px 20px;
+    border-radius: 12px;
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1px;
+    transition:
+        background var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+button:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(49, 94, 89, 0.15);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.primary-button {
+    background: var(--primary);
+    color: white;
+}
+
+.action-button {
+    width: 100%;
+    margin-top: 10px;
+    text-align: left;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.action-button:hover:not(:disabled) {
+    background: #d5e5dd;
+    color: var(--primary-dark);
+}
+
+.delete-button,
+.delete-subject-button {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.delete-button:hover:not(:disabled),
+.delete-subject-button:hover:not(:disabled) {
+    background: #efd5d2;
+    color: #813d3a;
+}
+
+/* =========================================================
+   INPUTS AND FORMS
+========================================================= */
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px 14px;
+    margin-bottom: 17px;
+
+    background: #fbfcfa;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background var(--transition);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #a5afa9;
+    font-size: 13px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background: white;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(129, 155, 139, 0.13);
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: auto;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+    color-scheme: light;
+}
+
+input[type="number"] {
+    max-width: 100%;
+}
+
+/* =========================================================
+   LOGIN AND REGISTER
+========================================================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(129, 155, 139, 0.14),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(49, 94, 89, 0.09),
+            transparent 35%
+        ),
+        var(--bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 45px 42px;
+
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(228, 233, 227, 0.9);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.5s ease;
+}
+
+.auth-card h1 {
+    margin-bottom: 8px;
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.auth-card h1 span,
+.brand span {
+    color: var(--accent);
+}
+
+.subtitle {
+    margin-bottom: 32px;
+    font-size: 14px;
+}
+
+.auth-card form {
+    margin-top: 25px;
+}
+
+.auth-card form button {
+    width: 100%;
+    margin-top: 8px;
+    min-height: 48px;
+}
+
+.switch-text {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.switch-text a {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   DASHBOARD LAYOUT
+========================================================= */
+
+.dashboard {
+    min-height: 100vh;
+    display: flex;
+    background: var(--bg);
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+    width: 250px;
+    min-width: 250px;
+    min-height: 100vh;
+
+    position: sticky;
+    top: 0;
+    height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 30px 20px;
+
+    background: #ffffff;
+    border-right: 1px solid var(--border);
+}
+
+.brand {
+    padding: 5px 14px 35px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+
+    padding: 13px 15px;
+    border-radius: 12px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: all var(--transition);
+}
+
+.nav-link:hover {
+    background: var(--surface-soft);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.logout-button {
+    margin-top: auto;
+    width: 100%;
+
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.logout-button:hover:not(:disabled) {
+    background: #efd8d5;
+}
+
+/* =========================================================
+   MAIN CONTENT
+========================================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 42px;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.topbar h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.topbar p {
+    margin-top: 4px;
+    font-size: 13px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--text);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.user-avatar {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+    background: var(--primary-light);
+    color: var(--primary);
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+/* =========================================================
+   PAGE SECTIONS
+========================================================= */
+
+.page-section {
+    animation: fadeUp 0.35s ease;
+}
+
+.page-section > .panel {
+    margin-bottom: 25px;
+}
+
+.page-section h2 {
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+.page-section > .panel > p {
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   WELCOME CARD
+========================================================= */
+
+.welcome-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-bottom: 25px;
+    padding: 35px 38px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #e5efeb 0%,
+            #f0f5ef 55%,
+            #f7f8f3 100%
+        );
+
+    border: 1px solid #dce8df;
+    border-radius: var(--radius-xl);
+}
+
+.welcome-card h1 {
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.welcome-card h1 span {
+    color: var(--primary);
+}
+
+.welcome-card p {
+    margin-top: 9px;
+    font-size: 14px;
+}
+
+.welcome-icon {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 25px;
+    background: rgba(255, 255, 255, 0.65);
+
+    font-size: 38px;
+}
+
+/* =========================================================
+   PANELS AND CARDS
+========================================================= */
+
+.panel,
+.card {
+    padding: 27px;
+    margin-bottom: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.panel h3,
+.card h3 {
+    margin-bottom: 17px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.panel h2,
+.card h2 {
+    font-weight: 800;
+}
+
+.panel > button,
+.card > button {
+    margin-top: 10px;
+    margin-right: 8px;
+}
+
+/* =========================================================
+   STATISTICS GRID
+========================================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 24px 22px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card > span {
+    width: 43px;
+    height: 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 17px;
+
+    background: var(--accent-soft);
+    border-radius: 13px;
+
+    font-size: 20px;
+}
+
+.stat-card h3 {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    margin: 8px 0;
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.stat-card p {
+    font-size: 11px;
+}
+
+/* =========================================================
+   DASHBOARD CONTENT GRID
+========================================================= */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(250px, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.content-grid .panel {
+    height: 100%;
+}
+
+/* =========================================================
+   TASK PREVIEWS
+========================================================= */
+
+.task-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px 15px;
+    margin-bottom: 10px;
+
+    background: var(--surface-soft);
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    font-size: 12px;
+}
+
+.task-preview span:first-child {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.task-preview span:last-child {
+    padding: 5px 10px;
+    border-radius: 20px;
+
+    background: var(--success-soft);
+    color: var(--success);
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   EMPTY STATES
+========================================================= */
+
+.empty-state {
+    padding: 25px 15px;
+    text-align: center;
+
+    background: var(--surface-soft);
+    border: 1px dashed #d6dfd7;
+    border-radius: 14px;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.empty-state p {
+    font-size: 12px;
+}
+
+/* =========================================================
+   FOCUS TIMER
+========================================================= */
+
+.focus-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.8fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.focus-timer-card,
+.focus-history-card {
+    padding: 28px;
+
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.focus-timer-card {
+    text-align: center;
+}
+
+/* TIMER MODES */
+
+.focus-modes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-bottom: 30px;
+}
+
+.focus-mode {
+    min-height: 38px;
+    padding: 9px 15px;
+
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.focus-mode:hover:not(:disabled) {
+    background: var(--primary-light);
+    color: var(--primary);
+    box-shadow: none;
+}
+
+.focus-mode.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* TIMER CIRCLE */
+
+.focus-circle {
+    width: 245px;
+    height: 245px;
+    max-width: 100%;
+
+    margin: 0 auto 28px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffffff 57%,
+            #eaf1ec 58%,
+            #eaf1ec 67%,
+            #dce8df 68%,
+            #dce8df 100%
+        );
+
+    border: 1px solid #d9e6dc;
+
+    box-shadow:
+        inset 0 0 25px rgba(49, 94, 89, 0.04),
+        0 10px 30px rgba(49, 94, 89, 0.06);
+}
+
+#timerDisplay {
+    color: var(--primary);
+    font-family: 'Manrope', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+}
+
+#timerStatus {
+    margin-top: 7px;
+    font-size: 12px;
+}
+
+/* FOCUS SUBJECT */
+
+.focus-subject {
+    text-align: left;
+    margin-bottom: 22px;
+}
+
+.focus-subject label {
+    font-size: 12px;
+}
+
+.focus-subject select {
+    margin-bottom: 0;
+}
+
+/* TIMER BUTTONS */
+
+.focus-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.focus-buttons button {
+    min-width: 85px;
+}
+
+.focus-start-button {
+    background: var(--primary);
+}
+
+.focus-pause-button {
+    background: var(--warning-soft);
+    color: var(--warning);
+}
+
+.focus-pause-button:hover:not(:disabled) {
+    background: #eee0c6;
+}
+
+.focus-reset-button {
+    background: var(--surface-soft);
+    color: var(--text-secondary);
+}
+
+.focus-reset-button:hover:not(:disabled) {
+    background: #e4e9e3;
+}
+
+#focusMessage {
+    margin-top: 18px;
+    font-size: 12px;
+}
+
+/* FOCUS HISTORY */
+
+.focus-history-card h3 {
+    font-size: 16px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item h4 {
+    font-size: 13px;
+}
+
+.history-item small {
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+.history-item strong {
+    color: var(--primary);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   TASK MANAGER
+========================================================= */
+
+.module-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.task-form,
+.task-list-container {
+    padding: 23px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.task-form h3,
+.task-list-container h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+
+    padding: 20px;
+    margin-bottom: 15px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+}
+
+.task-card:hover {
+    border-color: #cbd9ce;
+    box-shadow: var(--shadow-md);
+}
+
+.task-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.task-details h3 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.task-details p {
+    margin-bottom: 8px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.task-details small {
+    color: var(--text-light);
+    font-size: 11px;
+}
+
+.task-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.task-actions button {
+    min-height: 36px;
+    padding: 8px 13px;
+    font-size: 11px;
+}
+
+/* =========================================================
+   TIMETABLE
+========================================================= */
+
+.timetable-card,
+.timetable-generator {
+    padding: 27px;
+    margin-bottom: 25px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.timetable-card h3,
+.timetable-generator h3 {
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.timetable-card > p,
+.timetable-generator > p {
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+}
+
+/* DYNAMIC SUBJECT FORMS */
+
+#subjectForms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-top: 20px;
+}
+
+.subject-form {
+    padding: 22px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.subject-form h3 {
+    color: var(--primary);
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.subject-form label {
+    font-size: 12px;
+}
+
+.session-duration-info {
+    margin: -8px 0 16px;
+    font-size: 11px;
+}
+
+/* STUDY DAY CHECKBOXES */
+
+.study-days-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+
+    margin-top: 10px;
+}
+
+.study-days-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 10px;
+    margin: 0;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.study-days-options label:has(input:checked) {
+    background: var(--primary-light);
+    border-color: #b8d0c1;
+    color: var(--primary);
+}
+
+/* SAVED SUBJECTS */
+
+#subjectList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    margin-top: 20px;
+}
+
+.subject-item {
+    padding: 20px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.subject-item h3 {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.subject-item p {
+    margin-bottom: 7px;
+    font-size: 12px;
+}
+
+.subject-item button {
+    margin-top: 12px;
+}
+
+/* GENERATED TIMETABLE */
+
+#generatedTimetable,
+#ttSessionsList,
+#ttAvailabilityList {
+    margin-top: 20px;
+}
+
+#generatedTimetable > *,
+#ttSessionsList > *,
+#ttAvailabilityList > * {
+    margin-bottom: 12px;
+}
+
+/* =========================================================
+   STUDY PROGRESS
+========================================================= */
+
+.progress-card {
+    padding: 25px;
+
+    background: var(--primary-light);
+    border: 1px solid #d8e7dc;
+    border-radius: var(--radius-md);
+
+    text-align: center;
+}
+
+.progress-card h2 {
+    color: var(--primary);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.progress-card p {
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+#weeklySessions,
+#weeklyPercentage,
+#totalFocusTime {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+
+    margin: 18px 0 10px;
+
+    overflow: hidden;
+    background: #e8ede7;
+    border-radius: 30px;
+}
+
+.progress-fill {
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--accent)
+    );
+
+    border-radius: 30px;
+    transition: width 0.7s ease;
+}
+
+#weeklyProgressLabel {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+#subjectProgressList {
+    display: grid;
+    gap: 13px;
+}
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-panel {
+    padding: 32px;
+}
+
+.profile-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.profile-heading h2 {
+    font-size: 25px;
+}
+
+.profile-heading p {
+    font-size: 13px;
+}
+
+.profile-header-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 30px;
+    margin-bottom: 25px;
+
+    background: linear-gradient(
+        120deg,
+        #e5efeb,
+        #f3f6f1
+    );
+
+    border: 1px solid #dce8df;
+    border-radius: var(--radius-lg);
+}
+
+.profile-avatar-large {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: white;
+    color: var(--primary);
+
+    border: 1px solid #d8e6dc;
+    border-radius: 24px;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.profile-header-details h2 {
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.profile-header-details p {
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.profile-status {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    background: var(--success-soft);
+    color: var(--success);
+
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* PROFILE INFORMATION */
+
+.profile-info-card {
+    padding: 25px;
+    margin-bottom: 22px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.profile-info-card h3 {
+    margin-bottom: 22px;
+    font-size: 16px;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.profile-info-item {
+    padding: 17px;
+
+    background: var(--surface-soft);
+    border-radius: 12px;
+}
+
+.profile-info-item span {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.profile-info-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* PROFILE STATISTICS */
+
+.profile-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.profile-stat {
+    padding: 22px;
+
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.profile-stat span {
+    display: block;
+    margin-bottom: 12px;
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.profile-stat h2 {
+    color: var(--primary);
+    font-size: 26px;
+}
+
+/* PROFILE ACTIONS */
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.profile-logout-button {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.profile-logout-button:hover:not(:disabled) {
+    background: #efd8d5;
+}
+
+.profile-message {
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd6cd;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9eafa2;
+}
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN — TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+    .main-content {
+        padding: 28px;
+    }
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        padding: 25px 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .focus-container {
+        grid-template-columns: 1fr;
+    }
+
+    .module-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN — MOBILE
+========================================================= */
+
+@media (max-width: 760px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: auto;
+
+        position: relative;
+
+        padding: 18px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+        padding: 5px 5px 18px;
+        font-size: 23px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 7px;
+    }
+
+    .nav-link {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+    .logout-button {
+        margin-top: 15px;
+    }
+
+    .main-content {
+        padding: 22px 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        margin-bottom: 25px;
+    }
+
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .topbar p {
+        font-size: 11px;
+    }
+
+    .user-info {
+        gap: 8px;
+        font-size: 11px;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .welcome-card {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .welcome-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 27px;
+        border-radius: 18px;
+    }
+
+    .welcome-card h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel,
+    .card {
+        padding: 21px;
+    }
+
+    .focus-timer-card,
+    .focus-history-card {
+        padding: 20px;
+    }
+
+    #subjectForms,
+    #subjectList {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-header-card {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .profile-avatar-large {
+        width: 62px;
+        height: 62px;
+        border-radius: 18px;
+        font-size: 25px;
+    }
+
+    .profile-header-details h2 {
+        font-size: 18px;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN — SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+    .auth-card {
+        padding: 32px 24px;
+    }
+
+    .auth-card h1 {
+        font-size: 29px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        align-items: flex-start;
+    }
+
+    .welcome-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 22px;
+    }
+
+    .task-card {
+        flex-direction: column;
+    }
+
+    .task-actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .task-actions button {
+        flex: 1;
+    }
+
+    .focus-circle {
+        width: 210px;
+        height: 210px;
+    }
+
+    #timerDisplay {
+        font-size: 36px;
+    }
+
+    .focus-buttons button {
+        min-width: 75px;
+        padding: 9px 12px;
+    }
+
+    .profile-header-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+/* ==========================================
+   FOCUSFLOW - TIMETABLE CSS FIX
+   ========================================== */
+
+/* My Study Availability */
+#timetableSection .card {
+    background: #ffffff;
+    border: 1px solid #e2e9e4;
+    border-radius: 18px;
+    padding: 28px;
+    margin: 24px 0;
+    box-shadow: 0 8px 24px rgba(35, 65, 50, 0.07);
+}
+
+#timetableSection .card h3 {
+    color: #244b3b;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+/* Generate Your Study Plan */
+#timetableSection .timetable-generator {
+    background: #f2f7f3;
+    border: 1px solid #dce9df;
+    border-radius: 18px;
+    padding: 28px;
+    margin-top: 24px;
+}
+
+#timetableSection .timetable-generator h3 {
+    color: #244b3b;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+#timetableSection .timetable-generator p {
+    color: #64766b;
+    line-height: 1.7;
+}
+
+/* Next Study Session */
+#homeSection .panel {
+    background: #ffffff;
+    border: 1px solid #e2e9e4;
+    border-radius: 18px;
+    padding: 26px;
+    margin-top: 24px;
+    box-shadow: 0 8px 24px rgba(35, 65, 50, 0.07);
+}
+
+#homeSection .panel h3 {
+    color: #244b3b;
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+/* Next session text */
+#nextStudySession {
+    background: #f2f7f3;
+    color: #315b47;
+    padding: 16px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* Timetable buttons */
+#timetableSection button {
+    background: #315b47;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#timetableSection button:hover {
+    background: #244b3b;
+    transform: translateY(-2px);
+}
+
+/* Timetable inputs */
+#timetableSection input,
+#timetableSection select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d5e1d8;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #263b30;
+    margin: 8px 0 18px;
+    box-sizing: border-box;
+}
+
+/* Generated timetable cards */A
+#generatedTimetable .timetable-card {
+    background: #ffffff;
+    border: 1px solid #e2e9e4;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 16px 0;
+}
+
+/* Prevent hidden sections from becoming visible */
+.hidden {
+    display: none !important;
+}
+/* ==========================================
+   FOCUSFLOW - DEFINITIVE TIMETABLE CSS FIX
+   ========================================== */
+
+#timetableSection .card {
+    background: #ffffff !important;
+    border: 1px solid #e2e9e4 !important;
+    border-radius: 20px !important;
+    padding: 28px !important;
+    margin-bottom: 24px !important;
+    box-shadow: 0 8px 28px rgba(45, 65, 52, 0.08) !important;
+    color: #263a35 !important;
+}
+
+#timetableSection .card h3 {
+    color: #315e59 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+}
+
+#timetableSection .timetable-generator {
+    background: #f0f5f1 !important;
+    border: 1px solid #dce8df !important;
+    border-radius: 18px !important;
+    padding: 28px !important;
+}
+
+#timetableSection .timetable-generator h3 {
+    color: #315e59 !important;
+}
+
+#timetableSection .timetable-generator p {
+    color: #71817a !important;
+    line-height: 1.7 !important;
+}
+
+#timetableSection input,
+#timetableSection select,
+#timetableSection textarea {
+    background: #ffffff !important;
+    border: 1px solid #d5e1d8 !important;
+    border-radius: 10px !important;
+    padding: 12px 14px !important;
+    color: #263a35 !important;
+}
+
+#timetableSection button {
+    background: #315e59 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 20px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+#timetableSection button:hover {
+    background: #244943 !important;
+}
+
+#homeSection .panel {
+    background: #ffffff !important;
+    border: 1px solid #e2e9e4 !important;
+    border-radius: 20px !important;
+    padding: 28px !important;
+    box-shadow: 0 8px 28px rgba(45, 65, 52, 0.08) !important;
+}
+
+#homeSection .panel h3 {
+    color: #315e59 !important;
+}
+/* Study Plan Section Controls */
+
+.remove-section-btn,
+.restore-section-btn {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.remove-section-btn {
+    background: #f5e8e8;
+    color: #8b3f4b;
+}
+
+.remove-section-btn:hover {
+    background: #ead2d5;
+    transform: translateY(-2px);
+}
+
+.restore-section-btn {
+    background: #315e59;
+    color: #ffffff;
+}
+
+.restore-section-btn:hover {
+    background: #244943;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   FOCUSFLOW — FIX STUDY PLANNING SECTION STYLES
+   Paste at the VERY BOTTOM of style.css
+===================================================== */
+
+/* 1. MY STUDY AVAILABILITY */
+#timetableSection > .card {
+    background: #ffffff !important;
+    border: 1px solid #e3ebe7 !important;
+    border-radius: 18px !important;
+    padding: 28px !important;
+    margin: 24px 0 !important;
+    box-shadow: 0 8px 28px rgba(45, 85, 70, 0.07) !important;
+    color: #344b43 !important;
+}
+
+#timetableSection > .card h3 {
+    color: #315e50 !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    margin-bottom: 22px !important;
+}
+
+#ttAvailabilityForm {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+}
+
+#ttAvailabilityForm label {
+    color: #52675e !important;
+
+    font-weight: 600 !important;
+}
+
+#ttAvailabilityForm input,
+#ttAvailabilityForm select,
+#ttAvailabilityForm textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 12px 14px !important;
+    border: 1px solid #d8e4dd !important;
+    border-radius: 10px !important;
+    background: #f9fbf9 !important;
+    color: #344b43 !important;
+    font: inherit !important;
+}
+
+#ttAvailabilityForm input:focus,
+#ttAvailabilityForm select:focus,
+#ttAvailabilityForm textarea:focus {
+    outline: none !important;
+    border-color: #7ba995 !important;
+    box-shadow: 0 0 0 3px rgba(123, 169, 149, 0.15) !important;
+}
+
+
+/* 2. GENERATE YOUR STUDY PLAN */
+#timetableSection .timetable-generator {
+    display: block !important;
+    background: #f2f7f3 !important;
+    border: 1px solid #dce9df !important;
+    border-radius: 18px !important;
+    padding: 26px !important;
+    margin: 24px 0 !important;
+    color: #344b43 !important;
+    box-shadow: 0 8px 24px rgba(45, 85, 70, 0.06) !important;
+}
+
+#timetableSection .timetable-generator h3 {
+    color: #315e50 !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    margin: 0 0 14px !important;
+}
+
+#timetableSection .timetable-generator p {
+    color: #64766c !important;
+    line-height: 1.7 !important;
+    margin-bottom: 18px !important;
+}
+
+
+/* GENERATE AND DELETE BUTTONS */
+#generateTimetable,
+#deleteAllTimetable {
+    display: inline-block !important;
+    padding: 12px 20px !important;
+    margin: 8px 8px 8px 0 !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font: inherit !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+#generateTimetable {
+    background: #477d68 !important;
+    color: #ffffff !important;
+}
+
+#generateTimetable:hover {
+    background: #356650 !important;
+    transform: translateY(-1px) !important;
+}
+
+#deleteAllTimetable {
+    background: #f5e9e6 !important;
+    color: #a14e43 !important;
+}
+
+#deleteAllTimetable:hover {
+    background: #eedbd6 !important;
+}
+
+
+/* 3. NEXT STUDY SESSION */
+#homeSection .panel:has(#nextStudySession) {
+    display: block !important;
+    background: #ffffff !important;
+    border: 1px solid #e3ebe7 !important;
+    border-radius: 18px !important;
+    padding: 26px !important;
+    margin: 24px 0 !important;
+    box-shadow: 0 8px 28px rgba(45, 85, 70, 0.07) !important;
+    color: #344b43 !important;
+}
+
+#homeSection .panel:has(#nextStudySession) h3 {
+    color: #315e50 !important;
+    font-size: 21px !important;
+    font-weight: 700 !important;
+    margin-bottom: 16px !important;
+}
+
+#nextStudySession {
+    display: block !important;
+    padding: 16px !important;
+    margin: 12px 0 20px !important;
+    background: #f2f7f3 !important;
+    border: 1px solid #dce9df !important;
+    border-radius: 12px !important;
+    color: #477d68 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.6 !important;
+    min-height: 24px !important;
+}
+
+#startScheduledStudy {
+    display: inline-block !important;
+    background: #477d68 !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 12px 22px !important;
+    font: inherit !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+#startScheduledStudy:hover {
+    background: #356650 !important;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    #timetableSection > .card,
+    #timetableSection .timetable-generator,
+    #homeSection .panel:has(#nextStudySession) {
+        padding: 18px !important;
+    }
+
+    #generateTimetable,
+    #deleteAllTimetable,
+    #startScheduledStudy {
+        width: 100% !important;
+        margin: 6px 0 !important;
+    }
+}
+/* RECENT STUDY HISTORY */
+
+.history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: #ffffff;
+    border: 1px solid #e8e3dc;
+    border-radius: 14px;
+}
+
+.history-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.history-details h4 {
+    margin: 0 0 6px;
+    color: #344b45;
+    font-size: 15px;
+}
+
+.history-details small {
+    color: #8a918d;
+    font-size: 12px;
+}
+
+.history-delete-button {
+    padding: 8px 13px;
+    border: 1px solid #e8caca;
+    border-radius: 9px;
+    background: #fff5f4;
+    color: #b44c4c;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.history-delete-button:hover {
+    background: #b44c4c;
+    color: #ffffff;
+}
+
+.history-delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.empty-history {
+    color: #8a918d;
+    text-align: center;
+    padding: 20px;
+}
+
+/* =========================================
+   FOCUSFLOW TIMETABLE TABLES
+========================================= */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: 14px;
+}
+
+.study-schedule-table,
+.exam-date-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 14px;
+}
+
+.study-schedule-table th,
+.exam-date-table th {
+    background: #315e59;
+    color: #ffffff;
+    padding: 15px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.study-schedule-table td,
+.exam-date-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e6ebe7;
+    color: #263a35;
+    vertical-align: middle;
+}
+
+.study-schedule-table tbody tr:hover,
+.exam-date-table tbody tr:hover {
+    background: #f5f6f2;
+}
+
+.schedule-status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pending {
+    background: #fff0d5;
+    color: #93651d;
+}
+
+.status-completed {
+    background: #e1f2e7;
+    color: #287548;
+}
+
+.status-missed {
+    background: #f9e3e1;
+    color: #a13f3b;
+}
+
+.schedule-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.schedule-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.start-timetable-session {
+    background: #315e59;
+    color: white;
+}
+
+.complete-timetable-session {
+    background: #e1f2e7;
+    color: #287548;
+}
+
+.delete-timetable-session {
+    background: #f9e3e1;
+    color: #a13f3b;
+}
+
+.exam-table-section {
+    margin-top: 30px;
+}
+
+.exam-table-section h3,
+.table-responsive h3 {
+    color: #315e59;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 768px) {
+    .study-schedule-table,
+    .exam-date-table {
+        min-width: 700px;
+    }
+}
+/* ==================================================
+   FOCUSFLOW TIMETABLE TABLES
+================================================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 22px;
+    padding-bottom: 8px;
+}
+
+.table-responsive h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.study-schedule-table,
+.exam-date-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.study-schedule-table th,
+.exam-date-table th {
+    padding: 15px 12px;
+    background: var(--primary);
+    color: white;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.study-schedule-table td,
+.exam-date-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.study-schedule-table tbody tr:hover,
+.exam-date-table tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.study-schedule-table tbody tr:last-child td,
+.exam-date-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.schedule-status {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-completed {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.status-pending {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.status-missed {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.study-schedule-table td button {
+    min-height: 32px;
+    padding: 6px 10px;
+    margin: 3px;
+    font-size: 10px;
+    border-radius: 8px;
+}
+
+.complete-timetable-session {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+.delete-timetable-session {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.exam-table-section {
+    margin-top: 30px;
+}
+
+.remove-section-btn {
+    margin: 10px 0 20px;
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.restore-section-btn {
+    margin: 10px 0 20px;
+    background: var(--primary);
+    color: white;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 760px) {
+    .timetable-card,
+    .timetable-generator {
+        padding: 17px;
+    }
+
+    .table-responsive h3 {
+        font-size: 16px;
+    }
+}

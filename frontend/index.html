@@ -1,0 +1,890 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="auth-page">
+
+        <div class="auth-card">
+
+            <h1>Focus<span>Flow</span></h1>
+
+            <p class="subtitle">Welcome back! Login to continue.</p>
+
+            <form id="loginForm">
+
+                <label for="loginEmail">Email</label>
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="loginPassword">Password</label>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
+
+            <p id="loginMessage" class="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="auth-page hidden">
+
+        <div class="auth-card">
+
+            <h1>Focus<span>Flow</span></h1>
+
+            <p class="subtitle">Create your student account.</p>
+
+            <form id="registerForm">
+
+                <label for="registerName">Full Name</label>
+                <input
+                    type="text"
+                    id="registerName"
+                    placeholder="Enter your name"
+                    autocomplete="name"
+                    required
+                >
+
+                <label for="registerEmail">Email</label>
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="registerPassword">Password</label>
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit">Create Account</button>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
+
+            <p id="registerMessage" class="message"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section id="dashboardPage" class="dashboard hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                Focus<span>Flow</span>
+            </div>
+
+            <nav aria-label="Main navigation">
+
+                <a href="#" class="nav-link active" data-page="home">
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="focus">
+                    Focus Timer
+                </a>
+
+                <a href="#" class="nav-link" data-page="tasks">
+                    Task Manager
+                </a>
+
+                <a href="#" class="nav-link" data-page="timetable">
+                    Timetable
+                </a>
+
+                <a href="#" class="nav-link" data-page="progress">
+                    Study Progress
+                </a>
+
+                <a href="#" class="nav-link" data-page="profile">
+                    My Profile
+                </a>
+
+            </nav>
+
+            <button type="button" id="logoutButton" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Stay focused. Keep improving.</p>
+                </div>
+
+                <div class="user-info">
+
+                    <div class="user-avatar" id="userAvatar">
+                        S
+                    </div>
+
+                    <span id="userName">Student</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- HOME SECTION -->
+            <div id="homeSection" class="page-section">
+
+                <!-- WELCOME CARD -->
+                <div class="welcome-card">
+
+                    <div>
+                        <h1>
+                            Welcome back,
+                            <span id="welcomeName">Student</span>!
+                        </h1>
+
+                        <p>Ready to make today productive?</p>
+                    </div>
+
+                    <div class="welcome-icon">📚</div>
+
+                </div>
+
+
+                <!-- NEXT STUDY SESSION -->
+                <div class="panel">
+
+                    <h3>Next Study Session</h3>
+
+                    <p id="nextStudySession">
+                        No upcoming study session
+                    </p>
+
+                    <button
+                        type="button"
+                        id="startScheduledStudy"
+                        disabled
+                    >
+                        Start Scheduled Study
+                    </button>
+
+                </div>
+
+
+                <!-- DASHBOARD STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>⏱️</span>
+                        <h3>Study Time</h3>
+                        <h2 id="studyTime">--</h2>
+                        <p>Today's focus time</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>📝</span>
+                        <h3>Total Tasks</h3>
+                        <h2 id="totalTasks">--</h2>
+                        <p>Your tasks</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>✅</span>
+                        <h3>Completed</h3>
+                        <h2 id="completedTasks">--</h2>
+                        <p>Tasks completed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>📅</span>
+                        <h3>Study Sessions</h3>
+                        <h2 id="totalSessions">--</h2>
+                        <p>Focus sessions today</p>
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD CONTENT -->
+                <div class="content-grid">
+
+                    <div class="panel">
+
+                        <h3>Today's Tasks</h3>
+
+                        <div id="dashboardTasks">
+                            <p class="empty-state">
+                                Your tasks will appear here.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>Quick Actions</h3>
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            data-page="focus"
+                        >
+                            Start Focus Session
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            data-page="tasks"
+                        >
+                            Manage Tasks
+                        </button>
+
+                        <button
+                            type="button"
+                            class="action-button"
+                            data-page="timetable"
+                        >
+                            View Timetable
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FOCUS TIMER -->
+            <div id="focusSection" class="page-section hidden">
+
+                <div class="panel">
+
+                    <h2>Focus Timer</h2>
+
+                    <p>Your dedicated space for focused study.</p>
+
+                    <div class="focus-container">
+
+                        <!-- TIMER CARD -->
+                        <div class="focus-timer-card">
+
+                            <!-- TIMER MODES -->
+                            <div class="focus-modes">
+
+                                <button
+                                    type="button"
+                                    class="focus-mode active"
+                                    data-minutes="25"
+                                    data-mode="focus"
+                                >
+                                    Focus
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="focus-mode"
+                                    data-minutes="5"
+                                    data-mode="short"
+                                >
+                                    Short Break
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="focus-mode"
+                                    data-minutes="15"
+                                    data-mode="long"
+                                >
+                                    Long Break
+                                </button>
+
+                            </div>
+
+
+                            <!-- TIMER DISPLAY -->
+                            <div class="focus-circle">
+
+                                <div id="timerDisplay">25:00</div>
+
+                                <p id="timerStatus">
+                                    Ready to focus?
+                                </p>
+
+                            </div>
+
+
+                            <!-- SCHEDULED SUBJECT -->
+                            <div class="focus-subject">
+
+                                <label for="focusSubject">
+                                    Scheduled Study Session
+                                </label>
+
+                                <select id="focusSubject">
+
+                                    <option value="">
+                                        Select a scheduled session
+                                    </option>
+
+                                </select>
+
+                                <input
+                                    type="hidden"
+                                    id="scheduledSessionId"
+                                >
+
+                            </div>
+
+
+                            <!-- TIMER CONTROLS -->
+                            <div class="focus-buttons">
+
+                                <button
+                                    type="button"
+                                    id="startTimer"
+                                    class="focus-start-button"
+                                >
+                                    Start
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="pauseTimer"
+                                    class="focus-pause-button"
+                                    disabled
+                                >
+                                    Pause
+                                </button>
+
+                                <button
+                                    type="button"
+                                    id="resetTimer"
+                                    class="focus-reset-button"
+                                >
+                                    Reset
+                                </button>
+
+                            </div>
+
+                            <p id="focusMessage"></p>
+
+                        </div>
+
+
+                        <!-- FOCUS HISTORY -->
+                        <div class="focus-history-card">
+
+                            <h3>Recent Study Sessions</h3>
+
+                            <div id="focusHistory">
+                                <p>Your study sessions will appear here.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TASK MANAGER -->
+            <div id="tasksSection" class="page-section hidden">
+
+                <div class="panel">
+
+                    <h2>Task Manager</h2>
+
+                    <p>Organize and manage your assignments.</p>
+
+                    <div class="module-content">
+
+                        <!-- ADD TASK FORM -->
+                        <div class="task-form">
+
+                            <h3>Add New Task</h3>
+
+                            <form id="taskForm">
+
+                                <label for="taskTitle">
+                                    Task Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="taskTitle"
+                                    placeholder="Enter task title"
+                                    required
+                                >
+
+                                <label for="taskDescription">
+                                    Description
+                                </label>
+
+                                <textarea
+                                    id="taskDescription"
+                                    placeholder="Enter task description"
+                                    rows="3"
+                                ></textarea>
+
+                                <button
+                                    type="submit"
+                                    class="primary-button"
+                                >
+                                    + Add Task
+                                </button>
+
+                                <p id="taskMessage"></p>
+
+                            </form>
+
+                        </div>
+
+
+                        <!-- TASK LIST -->
+                        <div class="task-list-container">
+
+                            <h3>My Tasks</h3>
+
+                            <div id="tasksContent">
+                                <p>Loading your tasks...</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- STUDY TIMETABLE -->
+            <section id="timetableSection" class="page-section hidden">
+
+                <div class="panel">
+
+                    <h2>Study Timetable</h2>
+
+                    <p>
+                        Create a personalized study plan based on your
+                        subjects and priorities.
+                    </p>
+
+
+                    <!-- SUBJECT SETUP -->
+                    <div class="timetable-card">
+
+                        <h3>1. Add Your Subjects</h3>
+
+                        <div class="form-group">
+
+                            <label for="subjectCount">
+                                How many subjects do you want to study?
+                            </label>
+
+                            <input
+                                type="number"
+                                id="subjectCount"
+                                min="1"
+                                max="15"
+                                value="3"
+                                required
+                            >
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="generateSubjectForms"
+                        >
+                            Generate Subject Forms
+                        </button>
+
+                        <!-- DYNAMIC SUBJECT FORMS -->
+                        <div id="subjectForms"></div>
+
+                        <button
+                            type="button"
+                            id="saveSubjects"
+                        >
+                            Save Subjects
+                        </button>
+
+                        <p id="subjectMessage"></p>
+
+                        <!-- SAVED SUBJECTS -->
+                        <div id="subjectList"></div>
+
+                    </div>
+
+
+                    <!-- STUDY PLAN GENERATOR -->
+                    <div class="timetable-generator">
+
+                        <h3>2. Generate Your Study Plan</h3>
+
+                        <p>
+                            FocusFlow will automatically calculate study
+                            durations according to subject priority,
+                            exam dates and selected study days.
+                        </p>
+
+                        <button
+                            type="button"
+                            id="generateTimetable"
+                        >
+                            Generate Study Plan
+                        </button>
+
+                        <button
+                            type="button"
+                            id="deleteAllTimetable"
+                        >
+                            Delete Active Study Plan
+                        </button>
+
+                        <p id="generateMessage"></p>
+
+                    </div>
+
+
+                    <!-- GENERATED SCHEDULE -->
+                    <div
+                        class="timetable-card"
+                        style="margin-top: 25px;"
+                    >
+
+                        <h3>3. Your Study Schedule</h3>
+
+                        <div id="generatedTimetable">
+
+                            <p>
+                                Your generated study sessions will
+                                appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            <button
+                type="button"
+                id="removeStudyPlanSection"
+                class="remove-section-btn">
+                Hide Study Plan Section
+            </button>
+
+            </section>
+
+            <button
+                type="button"
+                id="restoreStudyPlanSection"
+                class="restore-section-btn hidden">
+                Show Study Plan Section
+            </button>
+            <!-- STUDY PROGRESS -->
+            <div id="progressSection" class="page-section hidden">
+
+                <!-- PROGRESS HEADER -->
+                <div class="panel">
+
+                    <h2>Study Progress</h2>
+
+                    <p id="progressMessage">
+                        Your study progress will appear here.
+                    </p>
+
+                    <button
+                        type="button"
+                        id="refreshProgress"
+                        class="primary-button"
+                    >
+                        Refresh Progress
+                    </button>
+
+                </div>
+
+
+                <!-- TODAY'S PROGRESS -->
+                <div class="panel">
+
+                    <h3>Today's Progress</h3>
+
+                    <div class="progress-card">
+
+                        <h2 id="todaySessions">0 / 0</h2>
+
+                        <p>Completed Sessions</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WEEKLY PROGRESS -->
+                <div class="panel">
+
+                    <h3>Weekly Progress</h3>
+
+                    <h2 id="weeklySessions">0 / 0</h2>
+
+                    <p>Completed Sessions</p>
+
+                    <div class="progress-track">
+
+                        <div
+                            id="weeklyProgressBar"
+                            class="progress-fill"
+                            style="width: 0%;"
+                        ></div>
+
+                    </div>
+
+                    <p id="weeklyProgressLabel">0%</p>
+
+                    <h3 id="weeklyPercentage">0%</h3>
+
+                </div>
+
+
+                <!-- TOTAL FOCUS TIME -->
+                <div class="panel">
+
+                    <h3>Total Focus Time</h3>
+
+                    <h2 id="totalFocusTime">0 min</h2>
+
+                </div>
+
+
+                <!-- SUBJECT-WISE PROGRESS -->
+                <div class="panel">
+
+                    <h3>Subject-wise Progress</h3>
+
+                    <div id="subjectProgressList">
+
+                        <p>No subject progress available.</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+            <div id="profileSection" class="page-section hidden">
+
+                <div class="panel profile-panel">
+
+                    <!-- PROFILE HEADING -->
+                    <div class="profile-heading">
+
+                        <div>
+
+                            <h2>My Profile</h2>
+
+                            <p>
+                                Manage your account and view your
+                                study information.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE HEADER -->
+                    <div class="profile-header-card">
+
+                        <div
+                            class="profile-avatar-large"
+                            id="profileAvatar"
+                        >
+                            S
+                        </div>
+
+                        <div class="profile-header-details">
+
+                            <h2 id="profileName">Student Name</h2>
+
+                            <p id="profileEmail">
+                                student@example.com
+                            </p>
+
+                            <span class="profile-status">
+                                Active Student
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCOUNT INFORMATION -->
+                    <div class="profile-info-card">
+
+                        <h3>Account Information</h3>
+
+                        <div class="profile-info-grid">
+
+                            <div class="profile-info-item">
+
+                                <span>Full Name</span>
+
+                                <strong id="profileFullName">--</strong>
+
+                            </div>
+
+                            <div class="profile-info-item">
+
+                                <span>Email Address</span>
+
+                                <strong id="profileEmailInfo">--</strong>
+
+                            </div>
+
+                            <div class="profile-info-item">
+
+                                <span>Student ID</span>
+
+                                <strong id="profileStudentId">--</strong>
+
+                            </div>
+
+                            <div class="profile-info-item">
+
+                                <span>Account Status</span>
+
+                                <strong>Active</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STUDY STATISTICS -->
+                    <div class="profile-info-card">
+
+                        <h3>Your Study Statistics</h3>
+
+                        <div class="profile-stat-grid">
+
+                            <div class="profile-stat">
+
+                                <span>Total Focus Sessions</span>
+
+                                <h2 id="profileTotalSessions">0</h2>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span>Total Focus Time</span>
+
+                                <h2 id="profileStudyTime">0 min</h2>
+
+                            </div>
+
+                            <div class="profile-stat">
+
+                                <span>Weekly Completion</span>
+
+                                <h2 id="profileWeeklyProgress">0%</h2>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PROFILE ACTIONS -->
+                    <div class="profile-actions">
+
+                        <button
+                            type="button"
+                            id="profileLogoutButton"
+                            class="profile-logout-button"
+                        >
+                            Logout
+                        </button>
+
+                    </div>
+
+                    <p
+                        id="profileMessage"
+                        class="profile-message"
+                    ></p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
